@@ -1,10 +1,131 @@
 "use client";
 
-import { useState } from "react";
-import { Info, Calendar, Clock } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Info, Calendar, Clock, Loader2 } from "lucide-react";
+import ThankYouDialog, { ThankYouDetail } from "@/components/thank-you-dialog";
+
+const COMPANY_LABELS: Record<string, string> = {
+  microsoft: "Microsoft",
+  google: "Google",
+  amazon: "Amazon",
+  facebook1: "Facebook",
+  facebook2: "Facebook",
+};
+
+interface ScheduleErrors {
+  date?: string;
+  time?: string;
+}
 
 export default function ScheduleAssessment() {
   const [selectedCompany, setSelectedCompany] = useState<string>("microsoft");
+  const [month, setMonth] = useState("");
+  const [day, setDay] = useState("");
+  const [year, setYear] = useState("");
+  const [hour, setHour] = useState("");
+  const [minute, setMinute] = useState("");
+  const [period, setPeriod] = useState("");
+  const [errors, setErrors] = useState<ScheduleErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [submittedDetails, setSubmittedDetails] = useState<ThankYouDetail[]>(
+    []
+  );
+
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
+  const submitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current) {
+        clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const mm = month.trim();
+    const dd = day.trim();
+    const yyyy = year.trim();
+    const hh = hour.trim();
+    const min = minute.trim();
+    const ampm = period.trim().toUpperCase();
+
+    const nextErrors: ScheduleErrors = {};
+
+    if (!mm || !dd || !yyyy) {
+      nextErrors.date = "Please select a date";
+    } else {
+      const mNum = Number(mm);
+      const dNum = Number(dd);
+      if (
+        !/^\d{1,2}$/.test(mm) ||
+        !/^\d{1,2}$/.test(dd) ||
+        !/^\d{4}$/.test(yyyy) ||
+        mNum < 1 ||
+        mNum > 12 ||
+        dNum < 1 ||
+        dNum > 31
+      ) {
+        nextErrors.date = "Please enter a valid date (MM / DD / YYYY)";
+      }
+    }
+
+    if (!hh || !min || !ampm) {
+      nextErrors.time = "Please select a time";
+    } else {
+      const hNum = Number(hh);
+      const minNum = Number(min);
+      if (
+        !/^\d{1,2}$/.test(hh) ||
+        !/^\d{1,2}$/.test(min) ||
+        hNum < 1 ||
+        hNum > 12 ||
+        minNum < 0 ||
+        minNum > 59 ||
+        (ampm !== "AM" && ampm !== "PM")
+      ) {
+        nextErrors.time = "Please enter a valid time (HH / MM / AM or PM)";
+      }
+    }
+
+    if (nextErrors.date || nextErrors.time) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+    setIsSubmitting(true);
+
+    const companyLabel =
+      COMPANY_LABELS[selectedCompany] ??
+      selectedCompany.charAt(0).toUpperCase() + selectedCompany.slice(1);
+    const formattedDate = `${mm.padStart(2, "0")}/${dd.padStart(2, "0")}/${yyyy}`;
+    const formattedTime = `${hh.padStart(2, "0")}:${min.padStart(2, "0")} ${ampm}`;
+
+    submitTimerRef.current = setTimeout(() => {
+      setIsSubmitting(false);
+      setSubmittedDetails([
+        { label: "Company", value: companyLabel },
+        { label: "Date", value: formattedDate },
+        { label: "Time", value: formattedTime },
+      ]);
+      setIsDialogOpen(true);
+    }, 800);
+  };
+
+  const handleDialogClose = () => {
+    setMonth("");
+    setDay("");
+    setYear("");
+    setHour("");
+    setMinute("");
+    setPeriod("");
+    setErrors({});
+  };
 
   return (
     <div className="text-white">
@@ -15,7 +136,7 @@ export default function ScheduleAssessment() {
         Register for your preferred skill assessment slot
       </p>
 
-      <div className="space-y-8">
+      <form onSubmit={handleSubmit} noValidate className="space-y-8">
         {/* Message */}
         <p className="text-center text-lg">
           Great!! multiple employers have authorised you to take a skin
@@ -26,6 +147,7 @@ export default function ScheduleAssessment() {
         {/* Company Selection */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "microsoft" ? "border-2 border-green-500" : ""
             }`}
@@ -39,6 +161,7 @@ export default function ScheduleAssessment() {
             Microsoft
           </button>
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "google" ? "border-2 border-green-500" : ""
             }`}
@@ -52,6 +175,7 @@ export default function ScheduleAssessment() {
             Google
           </button>
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "amazon" ? "border-2 border-green-500" : ""
             }`}
@@ -68,6 +192,7 @@ export default function ScheduleAssessment() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "facebook1" ? "border-2 border-green-500" : ""
             }`}
@@ -81,6 +206,7 @@ export default function ScheduleAssessment() {
             Facebook
           </button>
           <button
+            type="button"
             className={`flex items-center justify-center gap-2 bg-[#333333] rounded px-4 py-3 text-white hover:bg-[#444444] ${
               selectedCompany === "facebook2" ? "border-2 border-green-500" : ""
             }`}
@@ -216,62 +342,177 @@ export default function ScheduleAssessment() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block mb-2">Select a Date</label>
-              <div className="flex items-center bg-[#333333] rounded px-4 py-3 text-white">
+              <label htmlFor="schedule-month" className="block mb-2">
+                Select a Date
+              </label>
+              <div
+                className={`flex items-center bg-[#333333] rounded px-4 py-3 text-white ${
+                  errors.date ? "ring-1 ring-[#ffb4b4]" : ""
+                }`}
+              >
                 <input
+                  id="schedule-month"
                   type="text"
+                  inputMode="numeric"
+                  maxLength={2}
                   placeholder="MM"
+                  aria-label="Month"
+                  aria-invalid={Boolean(errors.date)}
+                  value={month}
+                  onChange={(e) => {
+                    setMonth(e.target.value);
+                    if (errors.date) {
+                      setErrors((prev) => ({ ...prev, date: undefined }));
+                    }
+                  }}
                   className="w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  maxLength={2}
                   placeholder="DD"
+                  aria-label="Day"
+                  aria-invalid={Boolean(errors.date)}
+                  value={day}
+                  onChange={(e) => {
+                    setDay(e.target.value);
+                    if (errors.date) {
+                      setErrors((prev) => ({ ...prev, date: undefined }));
+                    }
+                  }}
                   className="w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  maxLength={4}
                   placeholder="YYYY"
+                  aria-label="Year"
+                  aria-invalid={Boolean(errors.date)}
+                  value={year}
+                  onChange={(e) => {
+                    setYear(e.target.value);
+                    if (errors.date) {
+                      setErrors((prev) => ({ ...prev, date: undefined }));
+                    }
+                  }}
                   className="w-16 bg-transparent focus:outline-none text-center"
                 />
                 <Calendar className="ml-auto w-5 h-5" />
               </div>
+              {errors.date && (
+                <p role="alert" className="mt-1.5 text-sm text-[#ffb4b4]">
+                  {errors.date}
+                </p>
+              )}
             </div>
 
             <div>
-              <label className="block mb-2">Select Time</label>
-              <div className="flex items-center bg-[#333333] rounded px-4 py-3 text-white">
+              <label htmlFor="schedule-hour" className="block mb-2">
+                Select Time
+              </label>
+              <div
+                className={`flex items-center bg-[#333333] rounded px-4 py-3 text-white ${
+                  errors.time ? "ring-1 ring-[#ffb4b4]" : ""
+                }`}
+              >
                 <input
+                  id="schedule-hour"
                   type="text"
+                  inputMode="numeric"
+                  maxLength={2}
                   placeholder="03"
+                  aria-label="Hour"
+                  aria-invalid={Boolean(errors.time)}
+                  value={hour}
+                  onChange={(e) => {
+                    setHour(e.target.value);
+                    if (errors.time) {
+                      setErrors((prev) => ({ ...prev, time: undefined }));
+                    }
+                  }}
                   className="w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
                   type="text"
+                  inputMode="numeric"
+                  maxLength={2}
                   placeholder="35"
+                  aria-label="Minute"
+                  aria-invalid={Boolean(errors.time)}
+                  value={minute}
+                  onChange={(e) => {
+                    setMinute(e.target.value);
+                    if (errors.time) {
+                      setErrors((prev) => ({ ...prev, time: undefined }));
+                    }
+                  }}
                   className="w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
                   type="text"
+                  maxLength={2}
                   placeholder="AM"
-                  className="w-12 bg-transparent focus:outline-none text-center"
+                  aria-label="AM or PM"
+                  aria-invalid={Boolean(errors.time)}
+                  value={period}
+                  onChange={(e) => {
+                    setPeriod(e.target.value);
+                    if (errors.time) {
+                      setErrors((prev) => ({ ...prev, time: undefined }));
+                    }
+                  }}
+                  className="w-12 bg-transparent focus:outline-none text-center uppercase"
                 />
                 <Clock className="ml-auto w-5 h-5" />
               </div>
+              {errors.time && (
+                <p role="alert" className="mt-1.5 text-sm text-[#ffb4b4]">
+                  {errors.time}
+                </p>
+              )}
             </div>
           </div>
         </div>
 
         {/* Submit Button */}
         <div className="flex justify-center mt-8">
-          <button className="px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90">
-            Submit
+          <button
+            ref={submitButtonRef}
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex items-center justify-center gap-2 px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90 disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2
+                  className="h-4 w-4 animate-spin motion-reduce:animate-none"
+                  aria-hidden="true"
+                />
+                <span>Submitting...</span>
+              </>
+            ) : (
+              "Submit"
+            )}
           </button>
         </div>
-      </div>
+      </form>
+
+      <ThankYouDialog
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        title="Thank you!"
+        message="Your assessment has been scheduled. We'll send a confirmation shortly."
+        details={submittedDetails}
+        buttonText="Close"
+        onClose={handleDialogClose}
+        returnFocusRef={submitButtonRef}
+      />
     </div>
   );
 }

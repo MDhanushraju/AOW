@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import AboutVideo from "@/components/about-video";
 import RevealOnScroll from "@/components/reveal-on-scroll";
 
@@ -28,9 +29,12 @@ export default function AboutPage() {
             Workforce.
           </p>
           <div className="flex justify-center">
-            <button className="bg-[#f73e5d] text-white px-8 py-3 rounded-md font-medium hover:bg-opacity-90 transition-all">
+            <Link
+              href="/#signup"
+              className="inline-flex items-center justify-center bg-[#f73e5d] text-white px-8 py-3 rounded-md font-medium hover:bg-opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c648]"
+            >
               Sign Up
-            </button>
+            </Link>
           </div>
         </div>
         <div className="absolute right-0 top-0 h-full w-1/2 opacity-20">
