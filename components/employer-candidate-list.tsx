@@ -5,6 +5,14 @@ import { Search, MapPin, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 
+function formatReportFilename(candidateName: string): string {
+  const sanitized = candidateName
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-");
+  return `SkillKwiz-Report-${sanitized || "Candidate"}.pdf`;
+}
+
 export default function EmployerCandidateList() {
   const [selectedGender, setSelectedGender] = useState<
     "male" | "female" | "both"
@@ -212,8 +220,10 @@ export default function EmployerCandidateList() {
 
         {/* Candidate List */}
         <div className="col-span-3 space-y-4">
-          {candidates.map((candidate) => (
-            <div key={candidate.id} className="bg-[#4a63b3]/80 rounded-lg p-4">
+          {candidates.map((candidate) => {
+            const reportFilename = formatReportFilename(candidate.name);
+            return (
+              <div key={candidate.id} className="bg-[#4a63b3]/80 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <div
@@ -242,12 +252,12 @@ export default function EmployerCandidateList() {
                 </div>
                 <a
                   href="/downloads/SkillKwiz-Sample-Report.pdf"
-                  download={`SkillKwiz-Report-${candidate.name.trim().replace(/\s+/g, "-")}.pdf`}
+                  download={reportFilename}
                   title="Download sample report (PDF)"
                   aria-label={`Download report for ${candidate.name} (PDF)`}
                   onClick={() =>
                     toast("Sample report downloading…", {
-                      description: `SkillKwiz-Report-${candidate.name.trim().replace(/\s+/g, "-")}.pdf`,
+                      description: reportFilename,
                       duration: 3000,
                     })
                   }
@@ -258,7 +268,8 @@ export default function EmployerCandidateList() {
                 </a>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
       <Toaster theme="light" position="bottom-right" duration={3000} />
