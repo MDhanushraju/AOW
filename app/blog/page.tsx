@@ -18,7 +18,7 @@ export default function BlogPage() {
 
   const indicatorClasses = (index: number) =>
     `h-1.5 rounded-full transition-all duration-300 ${
-      hoveredIndex === index ? "w-64 bg-[#00418d]" : "w-24 bg-[#c3dfff]"
+      hoveredIndex === index ? "w-28 sm:w-64 bg-[#00418d]" : "w-14 sm:w-24 bg-[#c3dfff]"
     }`;
 
   const blogPosts: BlogPost[] = [
@@ -47,10 +47,10 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="w-full bg-white pt-12 pb-8 md:pb-10">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="w-full bg-white pb-8 md:pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-[calc(var(--header-h)+1rem)]">
           <div className="mb-10">
-            <h2 className="text-3xl font-bold text-center mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4">
               Mastering Knowledge & Growth
             </h2>
             <p className="text-center max-w-3xl mx-auto mb-8">
@@ -169,7 +169,7 @@ export default function BlogPage() {
 
           {/* Knowledge Articles */}
           <div>
-            <h2 className="text-3xl font-bold mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-6">
               Mastering Knowledge & Growth
             </h2>
             <p className="max-w-4xl mb-8">

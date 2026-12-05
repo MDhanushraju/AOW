@@ -73,27 +73,27 @@ export default function EmployerCandidateList() {
   return (
     <div className="text-white">
       {/* Search Bar */}
-      <div className="bg-[#1a2b4a] rounded-full overflow-hidden mb-6">
-        <div className="grid grid-cols-4">
-          <div className="col-span-1 flex items-center px-4 py-3 border-r border-gray-600">
-            <Search className="w-5 h-5 mr-2 text-gray-400" />
+      <div className="bg-[#1a2b4a] rounded-2xl lg:rounded-full overflow-hidden mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex items-center px-4 py-3 border-b sm:border-r lg:border-b-0 border-gray-600 min-w-0">
+            <Search className="w-5 h-5 mr-2 shrink-0 text-gray-400" />
             <input
               type="text"
               placeholder="Candidate Email ID/Phone/Skill"
-              className="bg-transparent w-full focus:outline-none text-white"
+              className="bg-transparent w-full min-w-0 focus:outline-none text-white"
             />
           </div>
-          <div className="flex items-center px-4 py-3 border-r border-gray-600">
-            <MapPin className="w-5 h-5 mr-2 text-gray-400" />
+          <div className="flex items-center px-4 py-3 border-b lg:border-b-0 lg:border-r border-gray-600 min-w-0">
+            <MapPin className="w-5 h-5 mr-2 shrink-0 text-gray-400" />
             <input
               type="text"
               placeholder="Location"
-              className="bg-transparent w-full focus:outline-none text-white"
+              className="bg-transparent w-full min-w-0 focus:outline-none text-white"
             />
           </div>
-          <div className="flex items-center px-4 py-3 border-r border-gray-600">
+          <div className="flex items-center px-4 py-3 border-b sm:border-b-0 sm:border-r border-gray-600 min-w-0">
             <div className="relative w-full">
-              <select className="w-full bg-transparent appearance-none focus:outline-none text-white">
+              <select className="w-full bg-transparent appearance-none focus:outline-none text-white pr-6">
                 <option value="">Job Family</option>
                 <option value="software">Software Development</option>
                 <option value="data">Data Science</option>
@@ -118,17 +118,22 @@ export default function EmployerCandidateList() {
             </div>
           </div>
           <div className="flex items-center justify-between px-4 py-3">
-            <button className="text-white hover:text-gray-300">Clear</button>
-            <button className="bg-[#00bcd4] text-white px-6 py-1 rounded-full hover:bg-[#00a5bb]">
+            <button type="button" className="text-white hover:text-gray-300">
+              Clear
+            </button>
+            <button
+              type="button"
+              className="bg-[#00bcd4] text-white px-6 py-1.5 rounded-full hover:bg-[#00a5bb]"
+            >
               Search
             </button>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Filter Section */}
-        <div className="col-span-1">
+        <div className="lg:col-span-1">
           <div className="bg-[#4a63b3] rounded-lg overflow-hidden">
             <div className="bg-[#4a63b3] p-4 text-xl font-medium">Filter</div>
 
@@ -219,32 +224,34 @@ export default function EmployerCandidateList() {
         </div>
 
         {/* Candidate List */}
-        <div className="col-span-3 space-y-4">
+        <div className="lg:col-span-3 space-y-4">
           {candidates.map((candidate) => {
             const reportFilename = formatReportFilename(candidate.name);
             return (
               <div key={candidate.id} className="bg-[#4a63b3]/80 rounded-lg p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start sm:items-center min-w-0">
                   <div
-                    className={`w-12 h-12 rounded-full ${candidate.color} flex items-center justify-center text-white text-2xl font-bold mr-4`}
+                    className={`w-12 h-12 rounded-full ${candidate.color} flex items-center justify-center text-white text-2xl font-bold mr-4 shrink-0`}
                   >
                     {candidate.initial}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-medium">{candidate.name}</h3>
+                  <div className="min-w-0">
+                    <h3 className="text-lg sm:text-xl font-medium">
+                      {candidate.name}
+                    </h3>
                     <p className="text-gray-300">{candidate.company}</p>
-                    <div className="flex items-center mt-1">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-1.5">
                       <p className="text-sm">
                         Skills: {candidate.skills.join(", ")}
                       </p>
-                      <div className="mx-4 h-4 border-l border-gray-400"></div>
+                      <div className="hidden sm:block h-4 border-l border-gray-400"></div>
                       <p className="text-sm">
                         Percentile Score: {candidate.percentile}
                       </p>
-                      <div className="mx-4 h-4 border-l border-gray-400"></div>
+                      <div className="hidden sm:block h-4 border-l border-gray-400"></div>
                       <div className="flex items-center">
-                        <MapPin className="w-4 h-4 mr-1" />
+                        <MapPin className="w-4 h-4 mr-1 shrink-0" />
                         <p className="text-sm">{candidate.location}</p>
                       </div>
                     </div>
@@ -261,7 +268,7 @@ export default function EmployerCandidateList() {
                       duration: 3000,
                     })
                   }
-                  className="bg-[#00bcd4] text-white px-4 py-2 rounded-lg hover:bg-[#00a5bb] inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="bg-[#00bcd4] text-white px-4 py-2 rounded-lg hover:bg-[#00a5bb] inline-flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span>View Report</span>
                   <Download size={16} aria-hidden="true" className="shrink-0" />

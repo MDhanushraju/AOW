@@ -75,7 +75,7 @@ export default function ServicesPage() {
       {/* Background pattern */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/images/background.png"
+          src="/images/servicespage/services-bg.png"
           alt="Background"
           fill
           priority
@@ -83,11 +83,11 @@ export default function ServicesPage() {
         />
       </div>
 
-      <div className="relative z-10 pt-24">
+      <div className="relative z-10 pt-[calc(var(--header-h)+1rem)] pb-12">
         <div className="container mx-auto px-4 max-w-5xl">
           {!isLoggedIn ? (
             // Login Form
-            <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm max-w-md mx-auto">
+            <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm max-w-md mx-auto">
               <LoginForm onLogin={handleLogin} />
             </div>
           ) : (
@@ -105,7 +105,7 @@ export default function ServicesPage() {
 
               {/* Content Panel */}
               {userType === "employee" ? (
-                <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm">
+                <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm">
                   {employeeRegistrationSuccess ? (
                     <SuccessMessage
                       title="Registration Successful!"
@@ -125,7 +125,7 @@ export default function ServicesPage() {
                 <>
                   {/* Employer Screens */}
                   {employerRegistrationSuccess ? (
-                    <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm">
+                    <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm">
                       <SuccessMessage
                         title="Registration Successful!"
                         message="Your employer account has been created successfully. You can now access all employer features."
@@ -134,7 +134,7 @@ export default function ServicesPage() {
                       />
                     </div>
                   ) : employerScreen === "registration" ? (
-                    <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm">
+                    <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm">
                       <EmployerRegistration
                         onSubmit={handleEmployerRegistrationComplete}
                       />
@@ -142,33 +142,36 @@ export default function ServicesPage() {
                   ) : (
                     <>
                       {/* Employer Navigation Tabs */}
-                      <div className="bg-[#b8bdc7] rounded-lg mb-4">
-                        <div className="grid grid-cols-3 gap-1">
+                      <div className="bg-[#b8bdc7] rounded-lg mb-4 p-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1">
                           <button
+                            type="button"
                             onClick={() => setEmployerScreen("profile")}
-                            className={`py-3 px-4 text-center text-white font-medium ${
+                            className={`py-2.5 sm:py-3 px-3 sm:px-4 text-center text-sm sm:text-base text-white font-medium rounded-md ${
                               employerScreen === "profile"
-                                ? "bg-[#2d5184] rounded-lg"
+                                ? "bg-[#2d5184]"
                                 : ""
                             }`}
                           >
                             Profile
                           </button>
                           <button
+                            type="button"
                             onClick={() => setEmployerScreen("assessment")}
-                            className={`py-3 px-4 text-center text-white font-medium ${
+                            className={`py-2.5 sm:py-3 px-3 sm:px-4 text-center text-sm sm:text-base text-white font-medium rounded-md ${
                               employerScreen === "assessment"
-                                ? "bg-[#2d5184] rounded-lg"
+                                ? "bg-[#2d5184]"
                                 : ""
                             }`}
                           >
                             Assessment Request
                           </button>
                           <button
+                            type="button"
                             onClick={() => setEmployerScreen("candidates")}
-                            className={`py-3 px-4 text-center text-white font-medium ${
+                            className={`py-2.5 sm:py-3 px-3 sm:px-4 text-center text-sm sm:text-base text-white font-medium rounded-md ${
                               employerScreen === "candidates"
-                                ? "bg-[#2d5184] rounded-lg"
+                                ? "bg-[#2d5184]"
                                 : ""
                             }`}
                           >
@@ -178,7 +181,7 @@ export default function ServicesPage() {
                       </div>
 
                       {/* Employer Content */}
-                      <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm">
+                      <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm">
                         {employerScreen === "profile" && <EmployerProfile />}
                         {employerScreen === "assessment" && (
                           <EmployerAssessmentRequest />

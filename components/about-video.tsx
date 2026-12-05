@@ -76,8 +76,8 @@ export default function AboutVideo() {
               aria-label="Play video"
               className="absolute inset-0 flex items-center justify-center bg-black/15 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#00418d] focus-visible:ring-inset"
             >
-              <span className="w-20 h-20 bg-[#00418d] rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 ease-out hover:scale-110">
-                <Play className="w-10 h-10 text-white fill-white ml-1" />
+              <span className="w-14 h-14 sm:w-20 sm:h-20 bg-[#00418d] rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 ease-out hover:scale-110">
+                <Play className="w-7 h-7 sm:w-10 sm:h-10 text-white fill-white ml-1" />
               </span>
             </button>
           )}

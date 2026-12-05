@@ -129,7 +129,7 @@ export default function ScheduleAssessment() {
 
   return (
     <div className="text-white">
-      <h1 className="text-3xl font-semibold text-center mb-2">
+      <h1 className="text-2xl sm:text-3xl font-semibold text-center mb-2">
         Schedule Assessment
       </h1>
       <p className="text-center text-gray-200 mb-6">
@@ -365,7 +365,7 @@ export default function ScheduleAssessment() {
                       setErrors((prev) => ({ ...prev, date: undefined }));
                     }
                   }}
-                  className="w-12 bg-transparent focus:outline-none text-center"
+                  className="w-10 sm:w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
@@ -382,7 +382,7 @@ export default function ScheduleAssessment() {
                       setErrors((prev) => ({ ...prev, date: undefined }));
                     }
                   }}
-                  className="w-12 bg-transparent focus:outline-none text-center"
+                  className="w-10 sm:w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
@@ -399,9 +399,9 @@ export default function ScheduleAssessment() {
                       setErrors((prev) => ({ ...prev, date: undefined }));
                     }
                   }}
-                  className="w-16 bg-transparent focus:outline-none text-center"
+                  className="w-14 sm:w-16 bg-transparent focus:outline-none text-center"
                 />
-                <Calendar className="ml-auto w-5 h-5" />
+                <Calendar className="ml-auto w-5 h-5 shrink-0" />
               </div>
               {errors.date && (
                 <p role="alert" className="mt-1.5 text-sm text-[#ffb4b4]">
@@ -434,7 +434,7 @@ export default function ScheduleAssessment() {
                       setErrors((prev) => ({ ...prev, time: undefined }));
                     }
                   }}
-                  className="w-12 bg-transparent focus:outline-none text-center"
+                  className="w-10 sm:w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
@@ -451,7 +451,7 @@ export default function ScheduleAssessment() {
                       setErrors((prev) => ({ ...prev, time: undefined }));
                     }
                   }}
-                  className="w-12 bg-transparent focus:outline-none text-center"
+                  className="w-10 sm:w-12 bg-transparent focus:outline-none text-center"
                 />
                 <span className="mx-1">|</span>
                 <input
@@ -467,9 +467,9 @@ export default function ScheduleAssessment() {
                       setErrors((prev) => ({ ...prev, time: undefined }));
                     }
                   }}
-                  className="w-12 bg-transparent focus:outline-none text-center uppercase"
+                  className="w-10 sm:w-12 bg-transparent focus:outline-none text-center uppercase"
                 />
-                <Clock className="ml-auto w-5 h-5" />
+                <Clock className="ml-auto w-5 h-5 shrink-0" />
               </div>
               {errors.time && (
                 <p role="alert" className="mt-1.5 text-sm text-[#ffb4b4]">
@@ -486,7 +486,7 @@ export default function ScheduleAssessment() {
             ref={submitButtonRef}
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90 disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 sm:px-20 py-2.5 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90 disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {isSubmitting ? (
               <>

@@ -18,8 +18,8 @@ export default function AboutPage() {
           <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 relative z-10">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-6">
             ELEVATE YOUR BUSINESS
           </h1>
           <p className="text-center max-w-3xl mx-auto text-sm mb-8">
@@ -37,7 +37,7 @@ export default function AboutPage() {
             </Link>
           </div>
         </div>
-        <div className="absolute right-0 top-0 h-full w-1/2 opacity-20">
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-20">
           {/* <div className="border-[#c3dfff] border-[20px] rounded-full h-[400px] w-[400px] absolute -right-32 top-1/2 -translate-y-1/2"></div> */}
           <div className="relative">
             <Image

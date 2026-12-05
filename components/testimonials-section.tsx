@@ -137,7 +137,7 @@ export default function TestimonialsSection() {
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <RevealOnScroll direction="up" distancePx={20}>
-          <h2 className="text-3xl font-bold text-center mb-12">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 md:mb-12">
             What Our Clients Say
           </h2>
         </RevealOnScroll>
@@ -146,32 +146,34 @@ export default function TestimonialsSection() {
           <div className="relative">
           {/* Navigation buttons */}
           <button
+            type="button"
             onClick={goToPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] hidden md:flex items-center justify-center"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-6 h-6 text-[#00418d]" />
           </button>
 
           <button
+            type="button"
             onClick={goToNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus:outline-none hidden md:block"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-30 bg-white rounded-full p-2 shadow-md hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] hidden md:flex items-center justify-center"
             aria-label="Next testimonial"
           >
             <ChevronRight className="w-6 h-6 text-[#00418d]" />
           </button>
 
           {/* Testimonial carousel */}
-          <div className="flex justify-center items-center gap-4 mb-8 overflow-hidden px-4 h-[400px] md:h-[350px]">
+          <div className="flex justify-center items-center gap-4 mb-6 md:mb-8 overflow-hidden px-1 sm:px-4 min-h-[320px] md:h-[350px]">
             {visibleTestimonials.map((testimonial, index) => (
               <div
                 key={testimonial.id}
                 className={`
-                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex flex-col justify-start
+                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex-col justify-start
                   ${
                     index === 1
-                      ? "w-full md:w-[50%] h-[350px] p-6 z-20 shadow-lg"
-                      : "w-0 md:w-[25%] h-[250px] p-3 opacity-70 z-10 shadow-md"
+                      ? "flex w-full md:w-[50%] min-h-[300px] md:h-[350px] p-5 sm:p-6 z-20 shadow-lg"
+                      : "hidden md:flex md:w-[25%] h-[250px] p-3 opacity-70 z-10 shadow-md"
                   }
                 `}
               >

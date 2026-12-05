@@ -15,7 +15,7 @@ export default function EmployerRegistration({
 
   return (
     <div className="text-white">
-      <h1 className="text-3xl font-semibold text-center mb-8">
+      <h1 className="text-2xl sm:text-3xl font-semibold text-center mb-6 sm:mb-8">
         Employer Registration
       </h1>
 
@@ -54,10 +54,11 @@ export default function EmployerRegistration({
             <input
               type="email"
               placeholder="Enter Email"
-              className="flex-1 bg-[#333333] rounded-l px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
+              className="min-w-0 flex-1 bg-[#333333] rounded-l px-3 sm:px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
             />
             <button
-              className="bg-[#333333] rounded-r px-4 py-3 text-white hover:bg-[#444444]"
+              type="button"
+              className="shrink-0 whitespace-nowrap bg-[#333333] rounded-r px-3 sm:px-4 py-3 text-sm sm:text-base text-white hover:bg-[#444444]"
               onClick={() => setEmailOtpSent(true)}
             >
               Get OTP
@@ -68,7 +69,7 @@ export default function EmployerRegistration({
               <input
                 type="text"
                 placeholder="Enter OTP"
-                className="w-40 bg-[#333333] rounded px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
+                className="w-full sm:w-40 bg-[#333333] rounded px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
               />
             </div>
           )}
@@ -81,10 +82,11 @@ export default function EmployerRegistration({
             <input
               type="tel"
               placeholder="Enter Phone No."
-              className="flex-1 bg-[#333333] rounded-l px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
+              className="min-w-0 flex-1 bg-[#333333] rounded-l px-3 sm:px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
             />
             <button
-              className="bg-[#333333] rounded-r px-4 py-3 text-white hover:bg-[#444444]"
+              type="button"
+              className="shrink-0 whitespace-nowrap bg-[#333333] rounded-r px-3 sm:px-4 py-3 text-sm sm:text-base text-white hover:bg-[#444444]"
               onClick={() => setPhoneOtpSent(true)}
             >
               Get OTP
@@ -95,7 +97,7 @@ export default function EmployerRegistration({
               <input
                 type="text"
                 placeholder="Enter OTP"
-                className="w-40 bg-[#333333] rounded px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
+                className="w-full sm:w-40 bg-[#333333] rounded px-4 py-3 text-white placeholder-gray-400 focus:outline-none"
               />
             </div>
           )}
@@ -168,14 +170,18 @@ export default function EmployerRegistration({
         </div>
 
         {/* Buttons */}
-        <div className="flex justify-center gap-4 mt-8">
+        <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mt-8">
           <button
+            type="button"
             onClick={onSubmit}
-            className="px-10 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90"
+            className="w-full sm:w-auto px-8 sm:px-10 py-2.5 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90"
           >
             Submit
           </button>
-          <button className="px-10 py-2 rounded bg-[#333333] text-white hover:bg-[#444444]">
+          <button
+            type="button"
+            className="w-full sm:w-auto px-8 sm:px-10 py-2.5 rounded bg-[#333333] text-white hover:bg-[#444444]"
+          >
             Reset
           </button>
         </div>

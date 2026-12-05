@@ -30,11 +30,11 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* User Type Selection */}
-        <div className="grid grid-cols-2 gap-4 mb-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 sm:gap-4 mb-6">
           <button
             type="button"
             onClick={() => setUserType("employee")}
-            className={`flex items-center justify-center py-3 px-6 rounded-md text-white ${
+            className={`flex items-center justify-center py-3 px-3 sm:px-6 rounded-md text-sm sm:text-base text-white ${
               userType === "employee"
                 ? "bg-gradient-to-r from-blue-500 to-blue-600"
                 : "bg-gradient-to-r from-gray-500/80 to-gray-600/80"
@@ -45,7 +45,7 @@ export default function LoginForm({ onLogin }: LoginFormProps) {
           <button
             type="button"
             onClick={() => setUserType("employer")}
-            className={`flex items-center justify-center py-3 px-6 rounded-md text-white ${
+            className={`flex items-center justify-center py-3 px-3 sm:px-6 rounded-md text-sm sm:text-base text-white ${
               userType === "employer"
                 ? "bg-gradient-to-r from-blue-500 to-blue-600"
                 : "bg-gradient-to-r from-gray-500/80 to-gray-600/80"

@@ -1,153 +1,304 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import RevealOnScroll from "@/components/reveal-on-scroll";
 
 interface CarouselSlide {
-  letters: string[];
   title: string;
-  description: string;
-  backgroundImage: string;
+  image: string;
+  alt: string;
+  fit: "contain" | "cover";
 }
+
+const CAROUSEL_SLIDES: CarouselSlide[] = [
+  {
+    title: "Skill Assessment",
+    image: "/images/homepage/Carousel/drivers-license.webp",
+    alt: "Skill Assessment verification cards illustration",
+    fit: "contain",
+  },
+  {
+    title: "Quiz Excellence",
+    image: "/images/homepage/Carousel/pick-laptop.webp",
+    alt: "Candidate selection for Quiz Excellence illustration",
+    fit: "contain",
+  },
+  {
+    title: "Learning Journey",
+    image: "/images/homepage/Carousel/secure-center.webp",
+    alt: "Secure assessment testing center workstations illustration",
+    fit: "contain",
+  },
+  {
+    title: "Hiring Simplified",
+    image: "/images/homepage/Carousel/skill-library.webp",
+    alt: "Tested seal and stacked books Skill Library illustration",
+    fit: "contain",
+  },
+];
+
+const AUTO_ADVANCE_MS = 6000;
+const SWIPE_THRESHOLD_PX = 50;
+const CLICK_DEBOUNCE_MS = 80;
 
 export default function LetterCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocusedWithin, setIsFocusedWithin] = useState(false);
+  const [isDocumentHidden, setIsDocumentHidden] = useState(false);
+  const [isSwiping, setIsSwiping] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
 
-  const slides: CarouselSlide[] = [
-    {
-      letters: ["S", "K", "I", "L", "L"],
-      title: "Skill Assessment",
-      description: "Evaluate your knowledge with our comprehensive skill tests",
-      backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
-    },
-    {
-      letters: ["Q", "U", "I", "Z"],
-      title: "Quiz Excellence",
-      description: "Interactive quizzes designed by industry experts",
-      backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
-    },
-    {
-      letters: ["L", "E", "A", "R", "N"],
-      title: "Learning Journey",
-      description: "Continuous improvement through personalized feedback",
-      backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
-    },
-    {
-      letters: ["H", "I", "R", "E"],
-      title: "Hiring Simplified",
-      description: "Connect verified skills with the right opportunities",
-      backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
-    },
-  ];
-
-  const nextSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
-
-  const prevSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-      setTimeout(() => setIsAnimating(false), 500);
-    }
-  };
+  const lastInteractionRef = useRef<number>(0);
+  const pointerStartRef = useRef<{ x: number; y: number; id: number } | null>(
+    null
+  );
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPrefersReducedMotion(mediaQuery.matches);
+    syncMotion();
+    mediaQuery.addEventListener("change", syncMotion);
+    return () => mediaQuery.removeEventListener("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      setIsDocumentHidden(document.visibilityState === "hidden");
+    };
+    handleVisibilityChange();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, []);
+
+  const navigateByUser = useCallback((nextIndex: number) => {
+    const now = Date.now();
+    if (now - lastInteractionRef.current < CLICK_DEBOUNCE_MS) {
+      return;
+    }
+    lastInteractionRef.current = now;
+
+    const total = CAROUSEL_SLIDES.length;
+    const normalized = ((nextIndex % total) + total) % total;
+    setCurrentSlide(normalized);
+    setAnnouncement(
+      `Slide ${normalized + 1} of ${total}: ${CAROUSEL_SLIDES[normalized].title}`
+    );
+  }, []);
+
+  const goToNext = useCallback(() => {
+    navigateByUser(currentSlide + 1);
+  }, [currentSlide, navigateByUser]);
+
+  const goToPrev = useCallback(() => {
+    navigateByUser(currentSlide - 1);
+  }, [currentSlide, navigateByUser]);
+
+  useEffect(() => {
+    if (
+      prefersReducedMotion ||
+      isHovered ||
+      isFocusedWithin ||
+      isDocumentHidden ||
+      isSwiping
+    ) {
+      return;
+    }
+
     const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+      setCurrentSlide((prev) => (prev + 1) % CAROUSEL_SLIDES.length);
+    }, AUTO_ADVANCE_MS);
 
     return () => clearInterval(interval);
-  }, [currentSlide, isAnimating]);
+  }, [
+    prefersReducedMotion,
+    isHovered,
+    isFocusedWithin,
+    isDocumentHidden,
+    isSwiping,
+  ]);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToPrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goToNext();
+    }
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setIsFocusedWithin(false);
+    }
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest("button, a, input, select, textarea")
+    ) {
+      return;
+    }
+    pointerStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      id: event.pointerId,
+    };
+    setIsSwiping(true);
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = pointerStartRef.current;
+    pointerStartRef.current = null;
+    setIsSwiping(false);
+
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        goToNext();
+      } else {
+        goToPrev();
+      }
+    }
+  };
+
+  const handlePointerCancel = () => {
+    pointerStartRef.current = null;
+    setIsSwiping(false);
+  };
 
   return (
-    <RevealOnScroll direction="up" distancePx={20} className="max-w-7xl mx-auto px-6">
-      <div className="relative overflow-hidden rounded-xl bg-white shadow-lg">
-        <div className="relative h-[300px] w-full">
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
-                index === currentSlide
-                  ? "opacity-100 translate-x-0"
-                  : index < currentSlide
-                  ? "opacity-0 -translate-x-full"
-                  : "opacity-0 translate-x-full"
-              }`}
-            >
-              {/* Background Image with Overlay */}
-              <div className="absolute inset-0 z-0">
-                <Image
-                  src={slide.backgroundImage || "/placeholder.svg"}
-                  alt={`${slide.title} background`}
-                  fill
-                  className="object-cover"
-                  priority={index === 0}
-                />
-                <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"></div>
-              </div>
+    <RevealOnScroll
+      direction="up"
+      distancePx={20}
+      className="max-w-7xl mx-auto px-4 sm:px-6"
+    >
+      <section
+        id="highlights"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="SkillKwiz highlights"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocus={() => setIsFocusedWithin(true)}
+        onBlur={handleBlur}
+        className="relative overflow-hidden rounded-xl border border-gray-100 bg-white shadow-lg scroll-mt-[var(--header-h,96px)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] focus-visible:ring-offset-4"
+      >
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </div>
 
-              <div className="flex flex-col h-full relative z-10">
-                {/* Letters row */}
-                <div className="flex justify-center items-center py-8 gap-4">
-                  {slide.letters.map((letter, letterIndex) => (
-                    <div
-                      key={letterIndex}
-                      className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center bg-gradient-to-br from-[#00418d] to-[#0066cc] text-white text-3xl md:text-4xl font-bold rounded-lg shadow-md transform hover:scale-110 transition-transform"
-                    >
-                      {letter}
-                    </div>
-                  ))}
+        <div
+          style={{ touchAction: "pan-y" }}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+          className="relative h-[300px] sm:h-[360px] lg:h-[440px] w-full select-none"
+        >
+          {CAROUSEL_SLIDES.map((slide, index) => {
+            const isActive = index === currentSlide;
+            const inactiveOffset =
+              index < currentSlide ? "-translate-x-6" : "translate-x-6";
+
+            return (
+              <div
+                key={slide.title}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${CAROUSEL_SLIDES.length}`}
+                aria-hidden={!isActive}
+                inert={!isActive}
+                className={`absolute inset-0 flex h-full w-full flex-col bg-white md:block transition-[transform,opacity] [transition-duration:600ms] ease-in-out motion-reduce:transition-opacity motion-reduce:[transition-duration:300ms] motion-reduce:translate-x-0 ${
+                  isActive
+                    ? "z-[2] translate-x-0 opacity-100 pointer-events-auto"
+                    : `z-[1] ${inactiveOffset} opacity-0 pointer-events-none`
+                }`}
+              >
+                {/* Illustration: top 45% on mobile, right-aligned 56% on desktop */}
+                <div className="relative h-[45%] w-full shrink-0 px-12 pt-3 md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[56%] md:px-4 md:py-6 md:pr-14">
+                  <Image
+                    src={slide.image}
+                    alt={slide.alt}
+                    fill
+                    sizes="(max-width: 767px) 85vw, 56vw"
+                    priority={index === 0}
+                    className={
+                      slide.fit === "cover"
+                        ? "object-cover object-center"
+                        : "object-contain object-center md:object-right"
+                    }
+                  />
                 </div>
 
-                {/* Content */}
-                <div className="text-center px-6 py-4">
-                  <h3 className="text-2xl font-bold text-white mb-2">
+                {/* Soft white-to-transparent left blend for title legibility */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 z-[1] hidden w-[48%] bg-gradient-to-r from-white via-white/90 to-transparent md:block"
+                />
+
+                {/* Slide Title */}
+                <div className="relative z-[2] flex flex-1 items-center justify-center px-14 pb-10 pt-2 md:h-full md:w-[44%] md:max-w-[44%] md:justify-start md:pl-16 lg:pl-20 md:pr-4 md:py-12">
+                  <h3 className="text-center md:text-left text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#00418d] bg-gradient-to-r from-[#2a8bea] to-[#f6c648] bg-clip-text supports-[background-clip:text]:text-transparent">
                     {slide.title}
                   </h3>
-                  <p className="text-white/90">{slide.description}</p>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Navigation buttons */}
+        {/* Navigation Arrows */}
         <button
-          onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
+          type="button"
+          onClick={goToPrev}
+          className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#00418d] shadow-md transition-colors hover:bg-[#eef6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] focus-visible:ring-offset-2 motion-reduce:transition-none"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="h-6 w-6 text-[#00418d]" />
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
         <button
-          onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md z-10"
+          type="button"
+          onClick={goToNext}
+          className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#00418d] shadow-md transition-colors hover:bg-[#eef6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] focus-visible:ring-offset-2 motion-reduce:transition-none"
           aria-label="Next slide"
         >
-          <ChevronRight className="h-6 w-6 text-[#00418d]" />
+          <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        {/* Indicators */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              className={`w-2.5 h-2.5 rounded-full transition-all ${
-                index === currentSlide ? "bg-[#f73e5d] w-8" : "bg-white/70"
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+        {/* Indicator Dots */}
+        <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+          {CAROUSEL_SLIDES.map((_, index) => {
+            const isActive = index === currentSlide;
+            return (
+              <button
+                key={index}
+                type="button"
+                onClick={() => navigateByUser(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={isActive ? "true" : undefined}
+                className={`h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00418d] focus-visible:ring-offset-2 ${
+                  isActive
+                    ? "w-8 bg-[#f73e5d]"
+                    : "w-2.5 bg-[#00418d]/30 hover:bg-[#00418d]/50"
+                }`}
+              />
+            );
+          })}
         </div>
-      </div>
+      </section>
     </RevealOnScroll>
   );
 }

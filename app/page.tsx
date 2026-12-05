@@ -78,10 +78,10 @@ export default function HomePage() {
             Your browser does not support the video tag.
           </video>
 
-          <div className="max-w-7xl mx-auto px-6 py-8 relative z-10 h-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center h-full">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-[calc(var(--header-h)+1rem)] pb-8 relative z-10 h-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 items-center h-full">
               <div>
-                <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 lg:mb-6">
                   Assessments in Secure Centers
                 </h1>
                 {/* <p className="text-lg mb-8">
@@ -103,7 +103,7 @@ export default function HomePage() {
                   alt="SkillKwiz assessment platform"
                   width={600}
                   height={400}
-                  className="w-full max-w-md h-auto"
+                  className="w-full max-w-[240px] sm:max-w-xs lg:max-w-md max-h-[26vh] lg:max-h-none object-contain h-auto"
                 />
               </div>
             </div>
@@ -131,16 +131,16 @@ export default function HomePage() {
 
         {/* SkillKwiz Tag - Positioned below the call center image */}
         <div className="relative mt-[65vh]" style={{ zIndex: 3 }}>
-          <div className="bg-[#f6c648] text-[#00418d] py-4 px-6 inline-block transform skew-x-12 -ml-4">
+          <div className="bg-[#f6c648] text-[#00418d] py-3 sm:py-4 px-5 sm:px-6 inline-block max-w-[calc(100%-0.5rem)] transform skew-x-12 -ml-4">
             <div className="transform -skew-x-12">
-              <h2 className="text-xl font-bold">
+              <h2 className="text-base sm:text-xl font-bold">
                 SkillKwiz – Verified Skills, Simplified Hiring
               </h2>
             </div>
           </div>
 
           {/* Letter Carousel - Added right after the SkillKwiz tag */}
-          <div className="mt-8 mb-12">
+          <div className="mt-6 mb-8">
             <LetterCarousel />
           </div>
         </div>

@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --header-h: 72px;
   --primary: #00418d;
   --primary-light: #335f92;
   --primary-lighter: #c3dfff;
@@ -12,6 +13,12 @@
   --dark-light: #212121;
   --light: #ffffff;
   --light-dark: #d9d9d9;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 96px;
+  }
 }
 
 body {

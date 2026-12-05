@@ -19,10 +19,10 @@ export default function EmployerAssessmentRequest() {
 
   return (
     <div className="text-white">
-      <h1 className="text-3xl font-semibold text-center mb-2">
+      <h1 className="text-2xl sm:text-3xl font-semibold text-center mb-1">
         Employer Skill
       </h1>
-      <h1 className="text-3xl font-semibold text-center mb-6">
+      <h1 className="text-2xl sm:text-3xl font-semibold text-center mb-6">
         Assessment Request
       </h1>
 
