@@ -5,6 +5,7 @@ import "./globals.css";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import PageTransition from "@/components/page-transition";
+import { DemoAuthProvider } from "@/contexts/demo-auth-context";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -23,13 +24,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div className="flex min-h-screen flex-col">
-          <SiteHeader />
-          <main className="flex-grow relative overflow-x-clip">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <SiteFooter />
-        </div>
+        <DemoAuthProvider>
+          <div className="flex min-h-screen flex-col">
+            <SiteHeader />
+            <main className="flex-grow relative overflow-x-clip">
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <SiteFooter />
+          </div>
+        </DemoAuthProvider>
       </body>
     </html>
   );

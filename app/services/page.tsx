@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft } from "lucide-react";
+import { useDemoAuth } from "@/contexts/demo-auth-context";
 import LoginForm from "@/components/login-form";
 import EmployeeRegistration from "@/components/employee-registeration";
 import ScheduleAssessment from "@/components/schedule-assessment";
@@ -14,6 +15,8 @@ import SuccessMessage from "@/components/success-message";
 
 export default function ServicesPage() {
   // Authentication state
+  const { isSignedIn, signIn } = useDemoAuth();
+  const wasSignedInRef = useRef(isSignedIn);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userType, setUserType] = useState<"employer" | "employee" | null>(
     null
@@ -33,8 +36,21 @@ export default function ServicesPage() {
     "registration" | "profile" | "assessment" | "candidates"
   >("registration");
 
+  useEffect(() => {
+    if (wasSignedInRef.current && !isSignedIn) {
+      setIsLoggedIn(false);
+      setUserType(null);
+      setEmployeeRegistrationSuccess(false);
+      setEmployerRegistrationSuccess(false);
+      setEmployeeScreen("registration");
+      setEmployerScreen("registration");
+    }
+    wasSignedInRef.current = isSignedIn;
+  }, [isSignedIn]);
+
   // Handle login
   const handleLogin = (type: "employer" | "employee") => {
+    signIn();
     setIsLoggedIn(true);
     setUserType(type);
 

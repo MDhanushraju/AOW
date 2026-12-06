@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import AuthenticateSkillsSection from "@/components/authenticate-skills-section";
 import WhyChooseSection from "@/components/why-choose-section";
 import LoginSection from "@/components/login-section";
@@ -9,60 +8,12 @@ import TestimonialsSection from "@/components/testimonials-section";
 import LetterCarousel from "@/components/letter-carousel";
 
 export default function HomePage() {
-  const [scrollStage, setScrollStage] = useState(0);
-  const [isCallCenterVisible, setIsCallCenterVisible] = useState(false);
-  const globeRef = useRef<HTMLDivElement>(null);
-  const callCenterRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY < 100) {
-        setScrollStage(0);
-      } else if (scrollY < 400) {
-        setScrollStage(1);
-      } else {
-        setScrollStage(2);
-      }
-    };
-
-    const observerOptions: IntersectionObserverInit = {
-      threshold: 0.2,
-      rootMargin: "-100px",
-    };
-
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry: IntersectionObserverEntry) => {
-        if (entry.target === callCenterRef.current) {
-          setIsCallCenterVisible(entry.isIntersecting);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      handleIntersection,
-      observerOptions
-    );
-
-    if (callCenterRef.current) {
-      observer.observe(callCenterRef.current);
-    }
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-white">
       {/* Main container with relative positioning */}
       <div className="relative">
         {/* Video Section at the top */}
         <section
-          ref={heroRef}
           className="relative w-full h-[80vh] bg-[#00418d] text-white overflow-hidden"
           style={{ zIndex: 1 }}
         >
@@ -97,7 +48,7 @@ export default function HomePage() {
               </div>
 
               {/* Globe Image positioned to the right of the text */}
-              <div ref={globeRef} className="flex justify-center items-center">
+              <div className="flex justify-center items-center">
                 <Image
                   src="/images/homepage/home_globe.gif"
                   alt="SkillKwiz assessment platform"
@@ -113,7 +64,6 @@ export default function HomePage() {
         {/* Call Center Image - Overlapping the video from top and bottom */}
         <div
           id="hero-call-center"
-          ref={callCenterRef}
           className="absolute w-full h-[60vh]"
           style={{
             top: "50vh",

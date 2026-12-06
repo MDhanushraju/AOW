@@ -64,7 +64,7 @@ export default function SuccessState({
         onClick={onContinue}
         className="px-8 py-3 rounded-md bg-[#f73e5d] text-white font-medium transition-opacity [@media(hover:hover)]:hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c648] focus-visible:ring-offset-2 focus-visible:ring-offset-[#00418d]"
       >
-        Back to Sign In
+        Sign Out
       </button>
     </div>
   );
